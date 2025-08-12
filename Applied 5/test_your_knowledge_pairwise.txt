@@ -1,0 +1,7 @@
+ItemType: Book, GardeningTool, CarpentryTool, Makerspace
+Age: Under18, 18-49, 50-64, 65-89, 90+
+LoanLength: Short, Medium, Long
+OutstandingFees: Yes, No
+GardeningTraining: Yes, No
+CarpentryTraining: Yes, No
+
