@@ -56,3 +56,29 @@ class TestStatistics(unittest.TestCase):
         data = []
         self.assertIsNone(self.stat.mean(data))
     
+    # test for minimum method
+    def test_minimum_two_positive_numbers(self):
+        data = [1, 2]
+        self.assertEqual(self.stat.minimum(data), 1)
+    
+    def test_minimum_positive_and_negative(self):
+        data = [1, -2]
+        self.assertEqual(self.stat.minimum(data), -2)
+    
+    def test_minimum_two_negative_numbers(self):
+        data = [-1, -2]
+        self.assertEqual(self.stat.minimum(data), -2)
+    
+    def test_minimum_positive_numbers(self):
+        data = [1, 2, 3, 4]
+        self.assertEqual(self.stat.minimum(data), 1)
+    
+    def test_minimum_with_negatives(self):
+        data = [1, -2, 3, -4]
+        self.assertEqual(self.stat.minimum(data), -4)
+
+    def test_minimum_empty_list(self):
+        data = []
+        self.assertIsNone(self.stat.minimum(data))
+
+    

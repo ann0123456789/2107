@@ -11,7 +11,6 @@ class Statistics:
             return mean_value 
         return None
         
-
     def minimum(self, data):
         return None
 
