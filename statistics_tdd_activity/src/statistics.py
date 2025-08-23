@@ -21,4 +21,10 @@ class Statistics:
         return None
 
     def maximum(self, data):
+        if data:
+            max_value = data[0]
+            for num in data:
+                if num > max_value:
+                    max_value = num
+            return max_value
         return None
