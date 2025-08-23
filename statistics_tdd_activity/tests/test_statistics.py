@@ -6,6 +6,7 @@ class TestStatistics(unittest.TestCase):
     def setUp(self):
         self.stat = Statistics()
 
+    # test for sum method
     def test_sum_two_positive_numbers(self):
         data = [1, 2]
         self.assertEqual(self.stat.sum(data), 3)
@@ -28,4 +29,30 @@ class TestStatistics(unittest.TestCase):
 
     def test_sum_empty_list(self):
         data = []
-        self.assertEqual(self.stat.sum(data), 0)
+        self.assertIsNone(self.stat.sum(data))
+
+    # test for mean method
+    def test_mean_two_positive_numbers(self):
+        data = [1, 2]
+        self.assertEqual(self.stat.mean(data), 1.5)
+    
+    def test_mean_positive_and_negative(self):
+        data = [1, -2]
+        self.assertEqual(self.stat.mean(data), -0.5)
+    
+    def test_mean_two_negative_numbers(self):
+        data = [-1, -2]
+        self.assertEqual(self.stat.mean(data), -1.5)
+    
+    def test_mean_positive_numbers(self):
+        data = [1, 2, 3, 4]
+        self.assertEqual(self.stat.mean(data), 2.5)
+
+    def test_mean_with_negatives(self):
+        data = [1, -2, 3, -4]
+        self.assertEqual(self.stat.mean(data), -0.5)
+    
+    def test_mean_empty_list(self):
+        data = []
+        self.assertIsNone(self.stat.mean(data))
+    

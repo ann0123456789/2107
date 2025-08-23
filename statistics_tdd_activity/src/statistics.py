@@ -3,7 +3,7 @@ class Statistics:
         total = 0
         for num in data:
             total += num
-        return total
+        return total if data else None
 
     def mean(self, data):
         return None
