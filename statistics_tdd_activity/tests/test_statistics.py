@@ -80,5 +80,28 @@ class TestStatistics(unittest.TestCase):
     def test_minimum_empty_list(self):
         data = []
         self.assertIsNone(self.stat.minimum(data))
-
     
+    # test for maximum method
+    def test_maximum_two_positive_numbers(self):
+        data = [1, 2]
+        self.assertEqual(self.stat.maximum(data), 2)
+    
+    def test_maximum_positive_and_negative(self):
+        data = [1, -2]
+        self.assertEqual(self.stat.maximum(data), 1)
+    
+    def test_maximum_two_negative_numbers(self):
+        data = [-1, -2]
+        self.assertEqual(self.stat.maximum(data), -1)
+    
+    def test_maximum_positive_numbers(self):
+        data = [1, 2, 3, 4]
+        self.assertEqual(self.stat.maximum(data), 4)
+    
+    def test_maximum_with_negatives(self):
+        data = [1, -2, 3, -4]
+        self.assertEqual(self.stat.maximum(data), 3)
+    
+    def test_maximum_empty_list(self):
+        data = []
+        self.assertIsNone(self.stat.maximum(data))   
