@@ -12,6 +12,12 @@ class Statistics:
         return None
         
     def minimum(self, data):
+        if data:
+            min_value = data[0]
+            for num in data:
+                if num < min_value:
+                    min_value = num
+            return min_value
         return None
 
     def maximum(self, data):
