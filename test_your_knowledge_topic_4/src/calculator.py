@@ -21,7 +21,8 @@ class Calculator(object):
         return self
 
     def multiply(self, num):
-        pass
+        self.answer *= num
+        return self
     
     def power(self, num):
         pass
