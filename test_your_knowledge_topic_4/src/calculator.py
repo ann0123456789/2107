@@ -9,7 +9,8 @@ class Calculator(object):
         return self.answer
     
     def reset(self):
-        pass
+        self.answer = 0
+        return self
 
     def add(self, num):
         pass
