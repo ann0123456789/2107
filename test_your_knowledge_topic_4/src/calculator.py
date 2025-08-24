@@ -17,7 +17,8 @@ class Calculator(object):
         return self
 
     def subtract(self, num):
-        pass
+        self.answer -= num
+        return self
 
     def multiply(self, num):
         pass
