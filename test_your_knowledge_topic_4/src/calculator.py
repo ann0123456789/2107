@@ -2,8 +2,11 @@
 # Student ID: 34599576
 
 class Calculator(object):
+    def __init__(self):
+        self.answer = 0
+
     def get_answer(self):
-        pass
+        return self.answer
     
     def reset(self):
         pass
