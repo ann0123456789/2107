@@ -21,6 +21,15 @@ import unittest
 
 from src.can_borrow import Borrow
 
+"""
+Unit tests for the Borrow.can_borrow method.
+
+Tests are designed to verify whether patrons are allowed to borrow items
+from the library according to the Anything Anytime Library (AAL) rules 
+using pairwise test cases developed in P4 task.
+
+Each test checks if the can_borrow method returns True or False as expected.
+"""
 class TestCanBorrow(unittest.TestCase):
     def setUp(self):
         self.borrow = Borrow()

@@ -16,6 +16,17 @@ import unittest
 
 from src.discount import Discount
 
+"""
+Unit tests for the Discount.calculate_discount method.
+
+Tests verify that the discount calculation follows the Anything Anytime Library (AAL) rules.
+
+Each test checks a specific age boundary or representative value
+to ensure correct discount percentage is returned.
+
+The tests are designed using equivalence partitioning and boundary value analysis developed
+in P4 task.
+"""
 class TestDiscount(unittest.TestCase):
     def setUp(self):
         self.dis = Discount()
@@ -26,6 +37,7 @@ class TestDiscount(unittest.TestCase):
     def test_age_50_no_discount(self):
         self.assertEqual(self.dis.calculate_discount(50), 0)
 
+    # flipping point
     def test_age_51_discount_10(self):
         self.assertEqual(self.dis.calculate_discount(51), 10)
 
@@ -38,6 +50,7 @@ class TestDiscount(unittest.TestCase):
     def test_age_64_discount_10(self):
         self.assertEqual(self.dis.calculate_discount(64), 10)
 
+    # flipping point
     def test_age_65_discount_15(self):
         self.assertEqual(self.dis.calculate_discount(65), 15)
 
@@ -50,6 +63,7 @@ class TestDiscount(unittest.TestCase):
     def test_age_89_discount_15(self):
         self.assertEqual(self.dis.calculate_discount(89), 15)
 
+    #flipping point
     def test_age_90_discount_100(self):
         self.assertEqual(self.dis.calculate_discount(90), 100)
 
