@@ -14,4 +14,4 @@ class Borrow(object):
         - bool: True if the patron can borrow the item, False otherwise.
     """
     def can_borrow(self, item_type, patron_age, length_of_loan, outstanding_fees, gardening_training, carpentry_training):
-        return False
+        return 

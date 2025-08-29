@@ -9,4 +9,4 @@ class Discount(object):
     - int: Discount percentage (0, 10, 15, or 100) applicable for the patron.
     """
     def calculate_discount(self, age):
-        return 0
+        return 
