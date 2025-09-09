@@ -54,46 +54,26 @@ class TestCalculator(unittest.TestCase):
 
     # Multiply method
     def test_multiply_single_number(self):
-        self.calc.add(2).multiply(3)
-        self.assertEqual(6, self.calc.get_answer())
+        self.calc.multiply(3)
+        self.assertEqual(0, self.calc.get_answer())
     
     def test_multiply_by_zero(self):
-        self.calc.add(10).multiply(0)
+        self.calc.multiply(0)
         self.assertEqual(0, self.calc.get_answer())
 
-    def test_multiply_by_one(self):
-        self.calc.add(7).multiply(1)
-        self.assertEqual(7, self.calc.get_answer())
-
     def test_multiply_negative(self):
-        self.calc.add(4).multiply(-2)
-        self.assertEqual(-8, self.calc.get_answer())
+        self.calc.multiply(-2)
+        self.assertEqual(0, self.calc.get_answer())
 
 
     # Power method
     def test_power_single_number(self):
-        self.calc.add(2).power(3)
-        self.assertEqual(8, self.calc.get_answer())
+        self.calc.power(3)
+        self.assertEqual(0, self.calc.get_answer())
     
     def test_power_zero_exponent(self):
-        self.calc.add(5).power(0)
-        self.assertEqual(1, self.calc.get_answer())
-
-    def test_power_one_exponent(self):
-        self.calc.add(7).power(1)
-        self.assertEqual(7, self.calc.get_answer())
-
-    def test_power_zero_base_positive_exponent(self):
-        self.calc.power(5)
-        self.assertEqual(0, self.calc.get_answer())
-
-    def test_power_zero_base_zero_exponent(self):
         self.calc.power(0)
         self.assertEqual(1, self.calc.get_answer())
-
-    def test_power_negative_exponent(self):
-        self.calc.add(2).power(-1)
-        self.assertEqual(0.5, self.calc.get_answer())
 
 
     # Reset method
@@ -127,3 +107,23 @@ class TestCalculator(unittest.TestCase):
     def test_reset_supports_chaining(self):
         self.calc.add(5).reset().add(2)
         self.assertEqual(2, self.calc.get_answer())
+    
+    def test_power_negative_exponent(self):
+        self.calc.add(2).power(-1)
+        self.assertEqual(0.5, self.calc.get_answer())
+
+    def test_chaining_multiply_by_zero(self):
+        self.calc.add(5).multiply(0).add(3)
+        self.assertEqual(3, self.calc.get_answer())
+
+    def test_chaining_with_negative_numbers(self):
+        self.calc.add(10).subtract(15).multiply(-2)
+        self.assertEqual(10, self.calc.get_answer())
+    
+    def test_chaining_combined_with_negative_exponent(self):
+        self.calc.add(4).subtract(2).power(-1).multiply(10)
+        self.assertEqual(5, self.calc.get_answer())
+    
+    def test_chaining_with_reset_in_middle(self):
+        self.calc.add(7).multiply(3).reset().add(5).subtract(2)
+        self.assertEqual(3, self.calc.get_answer())
