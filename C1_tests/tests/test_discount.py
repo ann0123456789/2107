@@ -29,46 +29,59 @@ in P4 task.
 """
 class TestDiscount(unittest.TestCase):
     def setUp(self):
-        self.dis = Discount()
+        self.discount = Discount()
 
     def test_age_25_no_discount(self):
-        self.assertEqual(self.dis.calculate_discount(25), 0)
+        self.assertEqual(self.discount.calculate_discount(25), 0,
+            "Failed: Age 25 should have 0% discount")
 
     def test_age_50_no_discount(self):
-        self.assertEqual(self.dis.calculate_discount(50), 0)
+        self.assertEqual(self.discount.calculate_discount(50), 0,
+            "Failed: Age 50 should have 0% discount")
 
     # flipping point
     def test_age_51_discount_10(self):
-        self.assertEqual(self.dis.calculate_discount(51), 10)
+        self.assertEqual(self.discount.calculate_discount(51), 10,
+            "Failed: Age 51 should have 10% discount")
 
     def test_age_52_discount_10(self):
-        self.assertEqual(self.dis.calculate_discount(52), 10)
+        self.assertEqual(self.discount.calculate_discount(52), 10,
+            "Failed: Age 52 should have 10% discount")
 
     def test_age_57_discount_10(self):
-        self.assertEqual(self.dis.calculate_discount(57), 10)
-    
+        self.assertEqual(self.discount.calculate_discount(57), 10,
+            "Failed: Age 57 should have 10% discount")
+
     def test_age_64_discount_10(self):
-        self.assertEqual(self.dis.calculate_discount(64), 10)
+        self.assertEqual(self.discount.calculate_discount(64), 10,
+            "Failed: Age 64 should have 10% discount")
 
     # flipping point
     def test_age_65_discount_15(self):
-        self.assertEqual(self.dis.calculate_discount(65), 15)
+        self.assertEqual(self.discount.calculate_discount(65), 15,
+            "Failed: Age 65 should have 15% discount")
 
     def test_age_66_discount_15(self):
-        self.assertEqual(self.dis.calculate_discount(66), 15)
+        self.assertEqual(self.discount.calculate_discount(66), 15,
+            "Failed: Age 66 should have 15% discount")
 
     def test_age_70_discount_15(self):
-        self.assertEqual(self.dis.calculate_discount(70), 15)
+        self.assertEqual(self.discount.calculate_discount(70), 15,
+            "Failed: Age 70 should have 15% discount")
 
     def test_age_89_discount_15(self):
-        self.assertEqual(self.dis.calculate_discount(89), 15)
+        self.assertEqual(self.discount.calculate_discount(89), 15,
+            "Failed: Age 89 should have 15% discount")
 
-    #flipping point
+    # flipping point
     def test_age_90_discount_100(self):
-        self.assertEqual(self.dis.calculate_discount(90), 100)
-
+        self.assertEqual(self.discount.calculate_discount(90), 100,
+            "Failed: Age 90 should have 100% discount")
+        
     def test_age_91_discount_100(self):
-        self.assertEqual(self.dis.calculate_discount(91), 100)
+        self.assertEqual(self.discount.calculate_discount(91), 100,
+            "Failed: Age 91 should have 100% discount")
 
     def test_age_95_discount_100(self):
-        self.assertEqual(self.dis.calculate_discount(95), 100)
+        self.assertEqual(self.discount.calculate_discount(95), 100,
+            "Failed: Age 95 should have 100% discount")
