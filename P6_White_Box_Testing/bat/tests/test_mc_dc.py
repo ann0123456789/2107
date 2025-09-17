@@ -7,14 +7,14 @@ Can_borrow_carpentry_tool method (line 126)
 Let A = fees_owed > 0, B = patron_age <= 18, C = patron_age >= 90
 
 Possible tests:
-1. A=F, B=F, C=F, Outcome=F
-2. A=T, B=F, C=F, Outcome=T
-3. A=F, B=T, C=F, Outcome=T
-4. A=F, B=F, C=T, Outcome=T
-5. A=T, B=T, C=F, Outcome=T
-6. A=T, B=F, C=T, Outcome=T
-7. A=F, B=T, C=T, Outcome=T
-8. A=T, B=T, C=T, Outcome=T
+1. A=F, B=F, C=F, Outcome=T
+2. A=T, B=F, C=F, Outcome=F
+3. A=F, B=T, C=F, Outcome=F
+4. A=F, B=F, C=T, Outcome=F
+5. A=T, B=T, C=F, Outcome=F
+6. A=T, B=F, C=T, Outcome=F
+7. A=F, B=T, C=T, Outcome=F
+8. A=T, B=T, C=T, Outcome=F
 
 Independence pairs:
 A: {1,2}
@@ -27,3 +27,20 @@ Possible optimal sets of tests using MC/DC: (n+1 = 4 tests)
 Set chosen: 
 - 1, 2, 3, 4
 '''
+
+class TestCanBorrowCarpentryTool(unittest.TestCase):
+    # 1: A=F, B=F, C=F, Outcome=T
+    def test_f_f_f(self):
+        self.assertTrue(can_borrow_carpentry_tool(30, 10, 0, True), "Failed Test 1: Expected borrow allowed when no fees and age is between 19–89")
+
+    # 2: A=T, B=F, C=F, Outcome=F
+    def test_t_f_f(self):
+        self.assertFalse(can_borrow_carpentry_tool(30, 10, 10, True), "Failed Test 2: Expected borrow denied when fees owed even if age is valid")
+
+    # 3: A=F, B=T, C=F, Outcome=F
+    def test_f_t_f(self):
+        self.assertFalse(can_borrow_carpentry_tool(17, 10, 0, True), "Failed Test 3: Expected borrow denied when under 18 even if no fees")
+
+    # 4: A=F, B=F, C=T, Outcome=F
+    def test_f_f_t(self):
+        self.assertFalse(can_borrow_carpentry_tool(91, 10, 0, True), "Failed Test 4: Expected borrow denied when age ≥ 90 even if no fees")
