@@ -1,5 +1,5 @@
 ItemType: Book, GardeningTool, CarpentryTool
-Age: Under18, 18-49, 50-64, 65-89, 90+
+Age: Under18, 18-89, 90+
 LoanLength: Short, Medium, Long
 OutstandingFees: Yes, No
 GardeningTraining: Yes, No
