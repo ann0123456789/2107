@@ -31,16 +31,20 @@ Set chosen:
 class TestCanBorrowCarpentryTool(unittest.TestCase):
     # 1: A=F, B=F, C=F, Outcome=T
     def test_f_f_f(self):
-        self.assertTrue(can_borrow_carpentry_tool(30, 10, 0, True), "Failed Test 1: Expected borrow allowed when no fees and age is between 19–89")
+        self.assertTrue(can_borrow_carpentry_tool(30, 10, 0, True), 
+                        "Failed Test 1: Expected borrow allowed when no fees and age is between 19–89")
 
     # 2: A=T, B=F, C=F, Outcome=F
     def test_t_f_f(self):
-        self.assertFalse(can_borrow_carpentry_tool(30, 10, 10, True), "Failed Test 2: Expected borrow denied when fees owed even if age is valid")
+        self.assertFalse(can_borrow_carpentry_tool(30, 10, 10, True), 
+                         "Failed Test 2: Expected borrow denied when fees owed even if age is valid")
 
     # 3: A=F, B=T, C=F, Outcome=F
     def test_f_t_f(self):
-        self.assertFalse(can_borrow_carpentry_tool(17, 10, 0, True), "Failed Test 3: Expected borrow denied when under 18 even if no fees")
+        self.assertFalse(can_borrow_carpentry_tool(17, 10, 0, True), 
+                         "Failed Test 3: Expected borrow denied when under 18 even if no fees")
 
     # 4: A=F, B=F, C=T, Outcome=F
     def test_f_f_t(self):
-        self.assertFalse(can_borrow_carpentry_tool(91, 10, 0, True), "Failed Test 4: Expected borrow denied when age ≥ 90 even if no fees")
+        self.assertFalse(can_borrow_carpentry_tool(91, 10, 0, True), 
+                         "Failed Test 4: Expected borrow denied when age ≥ 90 even if no fees")
