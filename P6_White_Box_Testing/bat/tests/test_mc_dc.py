@@ -13,8 +13,6 @@ Possible tests:
 4. A=F, B=F, C=T, Outcome=F
 5. A=T, B=T, C=F, Outcome=F
 6. A=T, B=F, C=T, Outcome=F
-7. A=F, B=T, C=T, Outcome=F
-8. A=T, B=T, C=T, Outcome=F
 
 Independence pairs:
 A: {1,2}
@@ -30,21 +28,21 @@ Set chosen:
 
 class TestCanBorrowCarpentryTool(unittest.TestCase):
     # 1: A=F, B=F, C=F, Outcome=T
-    def test_f_f_f(self):
+    def test_allowed_when_no_fees_and_age_valid(self):
         self.assertTrue(can_borrow_carpentry_tool(30, 10, 0, True), 
                         "Failed Test 1: Expected borrow allowed when no fees and age is between 19–89")
 
     # 2: A=T, B=F, C=F, Outcome=F
-    def test_t_f_f(self):
+    def test_denied_when_fees_owed_even_if_age_valid(self):
         self.assertFalse(can_borrow_carpentry_tool(30, 10, 10, True), 
                          "Failed Test 2: Expected borrow denied when fees owed even if age is valid")
 
     # 3: A=F, B=T, C=F, Outcome=F
-    def test_f_t_f(self):
+    def test_denied_when_underage_even_if_no_fees(self):
         self.assertFalse(can_borrow_carpentry_tool(17, 10, 0, True), 
                          "Failed Test 3: Expected borrow denied when under 18 even if no fees")
 
     # 4: A=F, B=F, C=T, Outcome=F
-    def test_f_f_t(self):
+    def test_denied_when_age_90_or_above_even_if_no_fees(self):
         self.assertFalse(can_borrow_carpentry_tool(91, 10, 0, True), 
                          "Failed Test 4: Expected borrow denied when age ≥ 90 even if no fees")
