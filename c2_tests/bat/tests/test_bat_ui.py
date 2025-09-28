@@ -7,7 +7,11 @@ class TestMainMenu(unittest.TestCase):
     def setUp(self):
         self.ui = BatUI(None)
 
-    # Main menu option coverage
+    def test_get_current_screen_main_menu(self):
+        self.ui._current_screen = self.ui._main_menu
+        self.assertEqual(self.ui.get_current_screen(), "MAIN MENU",
+                         "Main menu should map to MAIN MENU string")
+
     @patch("builtins.input", side_effect=["1"])
     def test_choice_1_goes_to_loan_item(self, mock_input):
         self.ui.run_current_screen()
@@ -55,4 +59,10 @@ class TestMainMenu(unittest.TestCase):
         self.ui.run_current_screen()
         self.assertEqual(self.ui.get_current_screen(), "ACCESS MAKERSPACE",
                          "After string inputs, choosing 5 should go to ACCESS MAKERSPACE screen")
+    
+   
 
+
+   
+    
+    
