@@ -20,9 +20,13 @@ class TestSearchFunctions(unittest.TestCase):
         self.patrons = [self.patron1, self.patron2, self.patron3]
 
         # Borrowable items
-        self.item1 = BorrowableItem(); self.item1._id = 1
-        self.item2 = BorrowableItem(); self.item2._id = 2
-        self.item3 = BorrowableItem(); self.item3._id = 3
+        self.item1 = BorrowableItem()
+        self.item1._id = 1
+        self.item2 = BorrowableItem()
+        self.item2._id = 2
+        self.item3 = BorrowableItem()
+        self.item3._id = 3
+        
         self.items = [self.item1, self.item2, self.item3]
 
     # tests for find_patron_by_name
