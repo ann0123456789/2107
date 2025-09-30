@@ -5,6 +5,7 @@ Assignment code for FIT2107 Software Quality and Testing.
 Not to be shared or distributed without permission.
 '''
 
+
 class Loan():
     '''
     Represents a loan held by one of AAL's patrons.
@@ -17,7 +18,8 @@ class Loan():
         Create a new loan.
             Args
                 item (BorrowableItem): the item being borrowed
-                due_date (datetime.Date): the date the item needs to be returned
+                due_date (datetime.Date): the date the item needs
+                to be returned
         '''
         self._item = item
         self._due_date = due_date
@@ -26,6 +28,9 @@ class Loan():
         '''
         Create and return a string representation of the loan.
         '''
-        desc = f"Item {self._item._id}: {self._item._name} ({self._item._type}); due {self._due_date.strftime('%d/%m/%Y')}"
-
+        desc = (
+            f"Item {self._item._id}: {self._item._name} "
+            f"({self._item._type}); due "
+            f"{self._due_date.strftime('%d/%m/%Y')}"
+        )
         return desc

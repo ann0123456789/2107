@@ -5,11 +5,11 @@ Assignment code for FIT2107 Software Quality and Testing.
 Not to be shared or distributed without permission.
 '''
 
-import json
 from datetime import datetime
 
 from src.loan import Loan
-import src.search as search
+from src import search
+
 
 class Patron():
     '''
@@ -44,14 +44,18 @@ class Patron():
         Sets the patron's ID, name, age, outstanding fees, loans, and
         training completions.
         '''
-        self._loans = self.load_loans(json_record["loans"], library_catalogue)
+        self._loans = self.load_loans(json_record["loans"],
+                                      library_catalogue)
         self._id = int(json_record["patron_id"])
         self._name = json_record["name"]
         self._age = int(json_record["age"])
         self._outstanding_fees = float(json_record["outstanding_fees"])
-        self._gardening_tool_training = bool(json_record["gardening_tool_training"])
-        self._carpentry_tool_training = bool(json_record["carpentry_tool_training"])
-        self._makerspace_training = bool(json_record["makerspace_training"])
+        self._gardening_tool_training = bool(json_record
+                                             ["gardening_tool_training"])
+        self._carpentry_tool_training = bool(json_record
+                                             ["carpentry_tool_training"])
+        self._makerspace_training = bool(json_record
+                                         ["makerspace_training"])
 
     def load_loans(self, json_record, library_catalogue):
         '''
@@ -67,7 +71,7 @@ class Patron():
                 loans.append(new_loan)
 
         return loans
-    
+
     def find_loan(self, item_id):
         '''
         Search for a patron's loan of the specified item.
@@ -78,12 +82,12 @@ class Patron():
                 The Loan relating to that item if the patron has loaned
                 the item with the ID, otherwise None.
         '''
-        for l in self._loans:
-            if l._item._id == item_id:
-                return l
+        for loan in self._loans:
+            if loan._item._id == item_id:
+                return loan
         return None
 
-    def set_new_patron_data(self, id, name, age):
+    def set_new_patron_data(self, patron_id, name, age):
         '''
         Set the ID, name, and age of the patron to a chosen value.
         Set the outstanding fees to zero, and all training completions
@@ -93,7 +97,7 @@ class Patron():
                 name (string): the patron's name.
                 age (int): the patron's age in years.
         '''
-        self._id = id
+        self._id = patron_id
         self._name = name
         self._age = age
         self._outstanding_fees = 0.0
@@ -108,7 +112,9 @@ class Patron():
         desc = [f"Patron {self._id}: {self._name} (aged {self._age})"]
         desc.append(f"Outstanding fees: ${self._outstanding_fees}")
 
-        if not (self._gardening_tool_training or self._carpentry_tool_training or self._makerspace_training):
+        if not (self._gardening_tool_training or
+                self._carpentry_tool_training or
+                self._makerspace_training):
             desc.append("Completed training: NONE")
         else:
             desc.append("Completed training:")
@@ -126,7 +132,7 @@ class Patron():
                 desc.append("1 active loan:")
             else:
                 desc.append(f"{len(self._loans)} active loans:")
-            for l in self._loans:
-                desc.append(f" - {str(l)}")
+            for loan in self._loans:
+                desc.append(f" - {str(loan)}")
 
         return "\n".join(desc)

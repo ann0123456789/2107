@@ -111,9 +111,9 @@ def can_borrow_gardening_tool(patron_age, length_of_loan, outstanding_fees,
         Returns:
             True if the patron is allowed to borrow the gardening tool, otherwise false.
             A patron is allowed to borrow a gardening tool for up to 4 weeks.
-            They are not allowed to borrow a gardening tool if they have not completed the
-            gardening tool training or if they have fees owed (i.e., fees to pay after
-            discounts are considered).
+            They are not allowed to borrow a gardening tool if they have not
+            completed the gardening tool training or if they have fees owed
+            (i.e., fees to pay after discounts are considered).
     '''
     discount = calculate_discount(patron_age)
     fees_owed = outstanding_fees - (outstanding_fees * (discount / 100))
@@ -124,7 +124,7 @@ def can_borrow_gardening_tool(patron_age, length_of_loan, outstanding_fees,
     return gardening_tool_training
 
 
-def can_borrow_carpentry_tool(patron_age, length_of_loan, 
+def can_borrow_carpentry_tool(patron_age, length_of_loan,
                               outstanding_fees, carpentry_tool_training):
     '''
     Determine whether a carpentry tool loan can occur.
@@ -194,7 +194,7 @@ def calculate_discount(age):
         Args:
             age (int): a patron's age in years.
         Returns:
-            The discount the patron is entitled to, as a whole 
+            The discount the patron is entitled to, as a whole
             number percentage, or "ERROR"
             if an invalid (i.e., negative) age is entered.
             - Patrons under 50 receive no discount.
