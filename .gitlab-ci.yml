@@ -10,11 +10,23 @@ lint-src:
   script:
     - /usr/local/bin/python3.12 -m pylint src
 
+lint-tests:
+  tags:
+    - fit2107
+  script:
+    - /usr/local/bin/python3.12 -m pylint tests
+
 style-src:
   tags:
     - fit2107
   script:
     - /usr/local/bin/python3.12 -m pycodestyle src
+
+style-tests:
+  tags:
+    - fit2107
+  script:
+    - /usr/local/bin/python3.12 -m pycodestyle tests
 
 test:
   tags:
