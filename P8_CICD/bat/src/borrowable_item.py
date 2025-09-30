@@ -5,7 +5,6 @@ Assignment code for FIT2107 Software Quality and Testing.
 Not to be shared or distributed without permission.
 '''
 
-import json
 
 class BorrowableItem():
     '''
@@ -52,3 +51,4 @@ class BorrowableItem():
         desc.append(f"{self._on_loan}/{self._number_owned} on loan")
 
         return "\n".join(desc)
+    
