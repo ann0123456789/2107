@@ -37,29 +37,34 @@ def can_borrow(type_of_item, patron_age, length_of_loan, outstanding_fees,
     '''
     Determine whether a loan can occur.
         Args:
-            type_of_item (string): either "Book", "Gardening tool", or "Carpentry tool".
-            patron_age (int): the age of the patron wanting to borrow the item, in years.
-            length_of_loan (int): the number of days the patron wants to loan the item for.
-            outstanding_fees (float): the fees the patron owes, before any discounts are
-                                      considered.
-            gardening_tool_training (bool): whether the patron has completed the gardening tool
-                                            training or not.
-            carpentry_tool_training (bool): whether the patron has completed the carpentry tool
-                                            training or not.
+            type_of_item (string): either "Book", "Gardening tool",
+            or "Carpentry tool".
+            patron_age (int): the age of the patron wanting to borrow the
+            item, in years.
+            length_of_loan (int): the number of days the patron wants to
+            loan the item for.
+            outstanding_fees (float): the fees the patron owes, before
+            any discounts are considered.
+            gardening_tool_training (bool): whether the patron has
+            completed the gardening tool training or not.
+            carpentry_tool_training (bool): whether the patron has
+            completed the carpentry tool training or not.
         Returns:
-            True if the patron is allowed to borrow the item, otherwise False. False if an invalid
+            True if the patron is allowed to borrow the item, otherwise
+            False. False if an invalid
             item type is provided.
     '''
     if type_of_item == "Book":
-        return can_borrow_book(patron_age, length_of_loan, outstanding_fees)
+        return can_borrow_book(patron_age, length_of_loan,
+                               outstanding_fees)
     if type_of_item == "Gardening tool":
         return can_borrow_gardening_tool(
-            patron_age, length_of_loan, outstanding_fees, gardening_tool_training
-        )
+            patron_age, length_of_loan, outstanding_fees,
+            gardening_tool_training)
     if type_of_item == "Carpentry tool":
         return can_borrow_carpentry_tool(
-            patron_age, length_of_loan, outstanding_fees, carpentry_tool_training
-        )
+            patron_age, length_of_loan, outstanding_fees,
+            carpentry_tool_training)
     return False
 
 
@@ -67,15 +72,19 @@ def can_borrow_book(patron_age, length_of_loan, outstanding_fees):
     '''
     Determine whether a book loan can occur.
         Args:
-            patron_age (int): the age of the patron wanting to borrow the item, in years.
-            length_of_loan (int): the number of days the patron wants to loan the item for.
-            outstanding_fees (float): the fees the patron owes, before any discounts are
-                                      considered.
+            patron_age (int): the age of the patron wanting to
+            borrow the item, in years.
+            length_of_loan (int): the number of days the patron wants
+            to loan the item for.
+            outstanding_fees (float): the fees the patron owes, before
+            any discounts are considered.
         Returns:
-            True if the patron is allowed to borrow the book, otherwise false.
-            A patron is allowed to borrow a book for up to 8 weeks if they have no fees owed
-            (i.e., fees to pay after discounts are considered). If the patron has fees owed
-            they are not allowed to borrow a book.
+            True if the patron is allowed to borrow the book,
+            otherwise false.
+            A patron is allowed to borrow a book for up to 8 weeks
+            if they have no fees owed
+            (i.e., fees to pay after discounts are considered). If
+            the patron has fees owed they are not allowed to borrow a book.
     '''
     if length_of_loan >= 56:
         return False
@@ -91,12 +100,14 @@ def can_borrow_gardening_tool(patron_age, length_of_loan, outstanding_fees,
     '''
     Determine whether a gardening tool loan can occur.
         Args:
-            patron_age (int): the age of the patron wanting to borrow the item, in years.
-            length_of_loan (int): the number of days the patron wants to loan the item for.
-            outstanding_fees (float): the fees the patron owes, before any discounts are
-                                      considered.
-            gardening_tool_training (bool): whether the patron has completed the gardening tool
-                                            training or not.
+            patron_age (int): the age of the patron wanting to
+            borrow the item, in years.
+            length_of_loan (int): the number of days the patron
+            wants to loan the item for.
+            outstanding_fees (float): the fees the patron owes,
+            before any discounts are considered.
+            gardening_tool_training (bool): whether the patron has
+            completed the gardening tool training or not.
         Returns:
             True if the patron is allowed to borrow the gardening tool, otherwise false.
             A patron is allowed to borrow a gardening tool for up to 4 weeks.
@@ -113,22 +124,28 @@ def can_borrow_gardening_tool(patron_age, length_of_loan, outstanding_fees,
     return gardening_tool_training
 
 
-def can_borrow_carpentry_tool(patron_age, length_of_loan, outstanding_fees,
-                              carpentry_tool_training):
+def can_borrow_carpentry_tool(patron_age, length_of_loan, 
+                              outstanding_fees, carpentry_tool_training):
     '''
     Determine whether a carpentry tool loan can occur.
         Args:
-            patron_age (int): the age of the patron wanting to borrow the item, in years.
-            length_of_loan (int): the number of days the patron wants to loan the item for.
-            outstanding_fees (float): the fees the patron owes, before any discounts are
-                                      considered.
-            carpentry_tool_training (bool): whether the patron has completed the carpentry
-                                            tool training or not.
+            patron_age (int): the age of the patron wanting to borrow
+            the item, in years.
+            length_of_loan (int): the number of days the patron wants
+            to loan the item for.
+            outstanding_fees (float): the fees the patron owes, before
+            any discounts are considered.
+            carpentry_tool_training (bool): whether the patron has
+            completed the carpentry tool training or not.
         Returns:
-            True if the patron is allowed to borrow the carpentry tool, otherwise false.
-            A patron is allowed to borrow a carpentry tool for up to 2 weeks.
-            They are not allowed to borrow a carpentry tool if they have not completed the
-            carpentry tool training, if they have fees owed (i.e., fees to pay after discounts
+            True if the patron is allowed to borrow the carpentry tool,
+            otherwise false.
+            A patron is allowed to borrow a carpentry tool for
+            up to 2 weeks.
+            They are not allowed to borrow a carpentry tool if they
+            have not completed the
+            carpentry tool training, if they have fees owed (i.e.,
+            fees to pay after discounts
             are considered), or if they are not classified as an adult.
     '''
     discount = calculate_discount(patron_age)
@@ -144,16 +161,19 @@ def can_use_makerspace(patron_age, outstanding_fees, makerspace_training):
     '''
     Determine whether a patron can use the makerspace.
         Args:
-            patron_age (int): the age of the patron wanting to use the makerspace.
-            outstanding_fees (float): the fees the patron owes, before any discounts are
-                                      considered.
-            makerspace_training (bool): whether the patron has completed the makerspace
-                                        training or not.
+            patron_age (int): the age of the patron wanting
+            to use the makerspace.
+            outstanding_fees (float): the fees the patron owes,
+                                      before any discounts are considered.
+            makerspace_training (bool): whether the patron has completed
+                                        the makerspace training or not.
         Returns:
-            True if the patron is allowed to use the makerspace, otherwise false.
-            A patron is allowed to use the makerspace if they have completed the training, have no
-            fees owed (i.e., fees to pay after discounts are considered), and are classified as
-            an adult.
+            True if the patron is allowed to use the makerspace,
+            otherwise false.
+            A patron is allowed to use the makerspace if they have
+            completed the training, have no
+            fees owed (i.e., fees to pay after discounts are considered),
+            and are classified as an adult.
     '''
     result = makerspace_training
     patron_type = type_of_patron(patron_age)
@@ -174,11 +194,14 @@ def calculate_discount(age):
         Args:
             age (int): a patron's age in years.
         Returns:
-            The discount the patron is entitled to, as a whole number percentage, or "ERROR"
+            The discount the patron is entitled to, as a whole 
+            number percentage, or "ERROR"
             if an invalid (i.e., negative) age is entered.
             - Patrons under 50 receive no discount.
-            - Patrons aged 50 and over, but under 65 receive a 10% discount.
-            - Patrons aged 65 and over, but under 90 receive a 15% discount.
+            - Patrons aged 50 and over, but under 65
+                receive a 10% discount.
+            - Patrons aged 65 and over, but under 90
+                receive a 15% discount.
             - Patrons aged 90 and over receive a 100% discount.
     '''
     if age < 0:
@@ -195,7 +218,8 @@ def calculate_discount(age):
 def process_return(patron, item_id):
     '''
     Process the return of an item.
-    Removes the loan from the patron, and adjusts the "on loan" count for the item.
+    Removes the loan from the patron, and adjusts the "on loan"
+    count for the item.
         Args:
             patron (Patron): the patron returning the item. It is assumed
                 this is the patron who loaned the item.
@@ -208,15 +232,19 @@ def process_return(patron, item_id):
 def process_loan(patron, item, length_of_loan):
     '''
     Process the loan of an item.
-    Checks that the item can be borrowed, and if so, creates a loan with an appropriate due date,
-    assigns the loan to the patron, and adjusts the "on loan" count for the item.
+    Checks that the item can be borrowed, and if so, creates a loan
+    with an appropriate due date, assigns the loan to the patron, and
+    adjusts the "on loan" count for the item.
         Args:
             patron (Patron): the patron returning the item. It is assumed
-                this the patron does not already have an active loan for the item.
+                this the patron does not already have an active loan for
+                the item.
             item (BorrowableItem): the item the patron wants to loan.
-            length_of_loan (int): the number of days the patron wants to borrow the item for.
+            length_of_loan (int): the number of days the patron wants to
+                                  borrow the item for.
         Returns:
-            True if the loan was successful, or false if it could not be completed.
+            True if the loan was successful, or false
+            if it could not be completed.
     '''
     due_date = date.today() + timedelta(days=length_of_loan)
     if can_borrow(
