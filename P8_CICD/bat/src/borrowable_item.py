@@ -51,4 +51,3 @@ class BorrowableItem():
         desc.append(f"{self._on_loan}/{self._number_owned} on loan")
 
         return "\n".join(desc)
-    
