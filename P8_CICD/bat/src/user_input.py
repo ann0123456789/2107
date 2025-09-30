@@ -5,14 +5,14 @@ Assignment code for FIT2107 Software Quality and Testing.
 Not to be shared or distributed without permission.
 '''
 
+
 def is_int(val):
     '''
     Verify if a value is a valid integer.
         Args:
             val: the value to check.
-        
         Returns:
-            true if the value is a valid integer, otherwise false.
+            True if the value is a valid integer, otherwise False.
     '''
     try:
         int(val)
@@ -26,9 +26,8 @@ def is_float(val):
     Verify if a value is a valid float.
         Args:
             val: the value to check.
-        
         Returns:
-            true if the value is a valid float, otherwise false.
+            True if the value is a valid float, otherwise False.
     '''
     try:
         float(val)
@@ -42,7 +41,6 @@ def read_string(prompt):
     Read a string value from the user.
         Args:
             prompt (string): a message to print to the user.
-
         Return:
             the value the user entered.
     '''
@@ -55,7 +53,6 @@ def read_integer(prompt):
     user until they enter a valid integer value.
         Args:
             prompt (string): a message to print to the user.
-
         Return:
             the integer value the user entered.
     '''
@@ -73,7 +70,6 @@ def read_float(prompt):
     user until they enter a valid float value.
         Args:
             prompt (string): a message to print to the user.
-
         Return:
             the float value the user entered.
     '''
@@ -85,42 +81,40 @@ def read_float(prompt):
     return num
 
 
-def read_integer_range(prompt, min, max):
+def read_integer_range(prompt, min_value, max_value):
     '''
     Read an integer value from the user. Continue prompting the
     user until they enter a valid integer value and it is within
     the specified range.
         Args:
             prompt (string): a message to print to the user.
-            min (int): the lowest acceptable value.
-            max (int): the highest acceptable value.
-
+            min_value (int): the lowest acceptable value.
+            max_value (int): the highest acceptable value.
         Return:
             the integer value the user entered.
     '''
     num = read_integer(prompt)
-    while (num < min) or (num > max):
-        print(f"Please enter a value between {min} and {max}")
+    while (num < min_value) or (num > max_value):
+        print(f"Please enter a value between {min_value} and {max_value}")
         num = read_integer(prompt)
     return num
 
 
-def read_float_range(prompt, min, max):
+def read_float_range(prompt, min_value, max_value):
     '''
     Read a float value from the user. Continue prompting the
     user until they enter a valid float value and it is within
     the specified range.
         Args:
             prompt (string): a message to print to the user.
-            min (int): the lowest acceptable value.
-            max (int): the highest acceptable value.
-
+            min_value (int): the lowest acceptable value.
+            max_value (int): the highest acceptable value.
         Return:
             the float value the user entered.
     '''
     num = read_float(prompt)
-    while (num < min) or (num > max):
-        print(f"Please enter a value between {min} and {max}")
+    while (num < min_value) or (num > max_value):
+        print(f"Please enter a value between {min_value} and {max_value}")
         num = read_float(prompt)
     return num
 
@@ -132,13 +126,12 @@ def read_bool(prompt):
     or 'N'.
         Args:
             prompt (string): a message to print to the user.
-
         Return:
             'y' if the user entered 'Y' or 'y', and 'n' if the
             user entered 'N' or 'n'.
     '''
     line = read_string(prompt).lower()
-    while (line != 'y') and (line != 'n'):
+    while line not in ('y', 'n'):
         print("Please enter 'y' or 'n'")
         line = read_string(prompt).lower()
     return line
