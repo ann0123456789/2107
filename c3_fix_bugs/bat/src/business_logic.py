@@ -68,7 +68,7 @@ def can_borrow_book(patron_age, length_of_loan, outstanding_fees):
             to pay after discounts are considered). If the patron has fees owed they are not allowed
             to borrow a book.
     '''
-    if length_of_loan >= 56:
+    if length_of_loan > 56:
         return False
     
     discount = calculate_discount(patron_age)
