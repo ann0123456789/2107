@@ -72,6 +72,9 @@ def can_borrow_book(patron_age, length_of_loan, outstanding_fees):
         return False
     
     discount = calculate_discount(patron_age)
+    if discount == "ERROR":
+        return False
+
     fees_owed = outstanding_fees - (outstanding_fees * (discount / 100))
 
     if fees_owed > 0:
@@ -95,6 +98,9 @@ def can_borrow_gardening_tool(patron_age, length_of_loan, outstanding_fees, gard
             training or if they have fees owed (i.e., fees to pay after discounts are considered).
     '''
     discount = calculate_discount(patron_age)
+    if discount == "ERROR":
+        return False
+    
     fees_owed = outstanding_fees - (outstanding_fees * (discount / 100))
     if fees_owed > 0:
         return False
@@ -121,6 +127,9 @@ def can_borrow_carpentry_tool(patron_age, length_of_loan, outstanding_fees, carp
             they are not classified as an adult.
     '''
     discount = calculate_discount(patron_age)
+    if discount == "ERROR":
+        return False
+    
     fees_owed = outstanding_fees - (outstanding_fees * (discount / 100))
 
     if (fees_owed > 0) or (patron_age <= 18) or (patron_age >= 90):
@@ -156,6 +165,8 @@ def can_use_makerspace(patron_age, outstanding_fees, makerspace_training):
         result = False
     else:
         discount = calculate_discount(patron_age)
+        if discount == "ERROR":
+            return False
         fees_owed -= outstanding_fees * (discount / 100)
 
     if (result == True) and (fees_owed > 0):
