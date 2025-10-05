@@ -68,6 +68,9 @@ def can_borrow_book(patron_age, length_of_loan, outstanding_fees):
             to pay after discounts are considered). If the patron has fees owed they are not allowed
             to borrow a book.
     '''
+    if length_of_loan <= 0 or outstanding_fees < 0:
+        return False
+    
     if length_of_loan > 56:
         return False
     
@@ -97,6 +100,9 @@ def can_borrow_gardening_tool(patron_age, length_of_loan, outstanding_fees, gard
             They are not allowed to borrow a gardening tool if they have not completed the gardening tool
             training or if they have fees owed (i.e., fees to pay after discounts are considered).
     '''
+    if length_of_loan <= 0 or outstanding_fees < 0:
+        return False
+    
     discount = calculate_discount(patron_age)
     if discount == "ERROR":
         return False
@@ -126,10 +132,13 @@ def can_borrow_carpentry_tool(patron_age, length_of_loan, outstanding_fees, carp
             training, if they have fees owed (i.e., fees to pay after discounts are considered), or if
             they are not classified as an adult.
     '''
+    if length_of_loan <= 0 or outstanding_fees < 0:
+        return False
+    
     discount = calculate_discount(patron_age)
     if discount == "ERROR":
         return False
-    
+
     fees_owed = outstanding_fees - (outstanding_fees * (discount / 100))
 
     if (fees_owed > 0) or (patron_age <= 18) or (patron_age >= 90):
@@ -158,6 +167,9 @@ def can_use_makerspace(patron_age, outstanding_fees, makerspace_training):
 
     patron_type = type_of_patron(patron_age)
     fees_owed = outstanding_fees
+
+    if outstanding_fees < 0:
+        return False
 
     if (patron_type == "ERROR"):
         result = False
