@@ -6,3 +6,6 @@ def calculate_salary(base_salary, penalties, bonuses):
 
 def calculate_loyalty_bonus(base_salary, years_of_service):
     return
+
+def approve_leave(requested_days, remaining_days):
+    return
