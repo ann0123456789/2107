@@ -9,7 +9,7 @@ class TestAnnualLeave(unittest.TestCase):
         
     def test_leave_TC23(self):
         """Request = 30 days, Remaining = 30 → Approved"""
-        self.assertEqual(logic.approve_leave(30, 30), False, "30 days leave with 30 remaining should be approved")
+        self.assertEqual(logic.approve_leave(30, 30), True, "30 days leave with 30 remaining should be approved")
         
     def test_leave_TC24(self):
         """Request = 31 days, Remaining = 30 → Rejected"""

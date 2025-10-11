@@ -20,10 +20,12 @@ def calculate_loyalty_bonus(base_salary, years_of_service):
     return base_salary * rate
 
 def approve_leave(requested_days, remaining_days):
-    if requested_days <= remaining_days:
-        return True
-    else:
-        return False
+    if requested_days <= 30:
+        if requested_days <= remaining_days:
+            return True
+        else:
+            return False
+    return False
 
 def calculate_performance_bonus(base_salary, rating):
     if rating == "Excellent":
@@ -37,4 +39,11 @@ def calculate_performance_bonus(base_salary, rating):
     return base_salary * rate
 
 def calculate_final_salary(base_salary, years_of_service, performance_rating, late_days):
-    return
+    """Calculate final salary with loyalty bonus, performance bonus, and late penalties"""
+    loyalty_pct = calculate_loyalty_bonus(base_salary, years_of_service)
+    performance_pct = calculate_performance_bonus(base_salary, performance_rating)
+    
+    salary = base_salary + loyalty_pct + performance_pct - (late_days * 5)
+    
+    # Ensure salary never goes below zero
+    return max(salary, 0)

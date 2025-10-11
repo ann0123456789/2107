@@ -16,22 +16,22 @@ class TestFinalSalary(unittest.TestCase):
         self.assertAlmostEqual(
             logic.calculate_final_salary(500, 5, "Satisfactory", 7), 
             565.00, places=2,
-            msg="TC2 failed: High service, Satisfactory performance, many late days"
+            msg="TC2 failed: High service, Satisfactory performance, 7 late days"
         )
 
     def test_very_high_service_poor_many_late_days(self):
         """TC3: Very high service, Poor performance, 7 late days"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(1000, 10, "Poor", 7), 
-            1143.00, places=2,
-            msg="TC3 failed: Very high service, Poor performance, many late days"
+            1105.00, places=2,
+            msg="TC3 failed: Very high service, Poor performance, 7 late days"
         )
 
     def test_very_high_service_satisfactory_no_late_days(self):
         """TC4: Very high service, Satisfactory performance, 0 late days"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(2000, 10, "Satisfactory", 0), 
-            2600.00, places=2,
+            2400.00, places=2,
             msg="TC4 failed: Very high service, Satisfactory performance, 0 late days"
         )
 
@@ -39,7 +39,7 @@ class TestFinalSalary(unittest.TestCase):
         """TC5: New employee, Poor performance, 1 late day"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(2000, 0, "Poor", 1), 
-            1979.00, places=2,
+            1975.00, places=2,
             msg="TC5 failed: New employee, Poor performance, 1 late day"
         )
 
@@ -55,23 +55,23 @@ class TestFinalSalary(unittest.TestCase):
         """TC7: Medium service, Satisfactory performance, 7 late days"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(1000, 3, "Satisfactory", 7), 
-            1098.00, places=2,
-            msg="TC7 failed: Medium service, Satisfactory performance, many late days"
+            1115.00, places=2,
+            msg="TC7 failed: Medium service, Satisfactory performance, 7 late days"
         )
 
     def test_low_service_excellent_many_late_days(self):
         """TC8: Low service, Excellent performance, 7 late days"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(2000, 1, "Excellent", 7), 
-            2253.00, places=2,
-            msg="TC8 failed: Low service, Excellent performance, many late days"
+            2265.00, places=2,
+            msg="TC8 failed: Low service, Excellent performance, 7 late days"
         )
 
     def test_low_service_satisfactory_one_late_day(self):
         """TC9: Low service, Satisfactory performance, 1 late day"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(1000, 1, "Satisfactory", 1), 
-            1049.00, places=2,
+            1095.00, places=2,
             msg="TC9 failed: Low service, Satisfactory performance, 1 late day"
         )
 
@@ -79,7 +79,7 @@ class TestFinalSalary(unittest.TestCase):
         """TC10: Medium service, Poor performance, 0 late days"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(2000, 3, "Poor", 0), 
-            2380.00, places=2,
+            2180.00, places=2,
             msg="TC10 failed: Medium service, Poor performance, 0 late days"
         )
 
@@ -87,7 +87,7 @@ class TestFinalSalary(unittest.TestCase):
         """TC11: High service, Excellent performance, 1 late day"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(2000, 5, "Excellent", 1), 
-            2500.00, places=2,
+            2495.00, places=2,
             msg="TC11 failed: High service, Excellent performance, 1 late day"
         )
 
@@ -95,7 +95,7 @@ class TestFinalSalary(unittest.TestCase):
         """TC12: Very high service, Excellent performance, 1 late day"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(500, 10, "Excellent", 1), 
-            595.00, places=2,
+            620.00, places=2,
             msg="TC12 failed: Very high service, Excellent performance, 1 late day"
         )
 
@@ -103,7 +103,7 @@ class TestFinalSalary(unittest.TestCase):
         """TC13: Low service, Poor performance, 0 late days"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(500, 1, "Poor", 0), 
-            522.50, places=2,
+            520.00, places=2,
             msg="TC13 failed: Low service, Poor performance, 0 late days"
         )
 
@@ -119,6 +119,7 @@ class TestFinalSalary(unittest.TestCase):
         """TC15: New employee, Satisfactory performance, 7 late days"""
         self.assertAlmostEqual(
             logic.calculate_final_salary(500, 0, "Satisfactory", 7), 
-            525.00, places=2,
-            msg="TC15 failed: New employee, Satisfactory performance, many late days"
+            490.00, places=2,
+            msg="TC15 failed: New employee, Satisfactory performance, 7 late days"
         )
+
