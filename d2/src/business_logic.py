@@ -3,7 +3,8 @@ def can_employ(age):
     return age >= 18
 
 def calculate_salary(base_salary, penalties, bonuses):
-    return
+    salary = base_salary + bonuses - penalties
+    return max(salary, 0)
 
 def calculate_loyalty_bonus(base_salary, years_of_service):
     return
