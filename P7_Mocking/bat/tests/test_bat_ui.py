@@ -48,17 +48,34 @@ class TestMainMenu(unittest.TestCase):
         self.ui.run_current_screen()
         self.assertEqual(self.ui.get_current_screen(), "QUIT", 
                          "Choosing 6 should go to QUIT screen")
+        
+
+    # ---------------invalid tests---------------------
 
     @mock.patch('src.user_input.read_integer')
-    def test_invalid_number_then_valid_number(self, mock_read):
-        mock_read.side_effect = [0, 7, 10, -2, 3] 
+    def test_negative_number(self, mock_read):
+        mock_read.side_effect = [-1, 3]  
         self.ui.run_current_screen()
         self.assertEqual(self.ui.get_current_screen(), "SEARCH FOR PATRON", 
-                         "After invalid numbers, choosing 3 should go to SEARCH FOR PATRON screen")
+                         "After entering a negative number, choosing 3 should go to SEARCH FOR PATRON screen")
+
+    @mock.patch('src.user_input.read_integer')
+    def test_large_number(self, mock_read):
+        mock_read.side_effect = [9999999, 3]
+        self.ui.run_current_screen()
+        self.assertEqual(self.ui.get_current_screen(), "SEARCH FOR PATRON", 
+                         "After entering a negative number, choosing 3 should go to SEARCH FOR PATRON screen")
 
     @mock.patch('src.user_input.read_string')
-    def test_string_then_valid_number(self, mock_read):
-        mock_read.side_effect = ['hello', '3.14', 'two', '5'] 
+    def test_string_input(self, mock_read):
+        mock_read.side_effect = ['hello', '5']
         self.ui.run_current_screen()
         self.assertEqual(self.ui.get_current_screen(), "ACCESS MAKERSPACE", 
-                         "After string inputs, choosing 5 should go to ACCESS MAKERSPACE screen")
+                         "After entering a string, choosing 5 should go to ACCESS MAKERSPACE screen")
+
+    @mock.patch('src.user_input.read_integer')
+    def test_multiple_invalid_then_valid(self, mock_read):
+        mock_read.side_effect = [-1, 0, 7, 5]  
+        self.ui.run_current_screen()
+        self.assertEqual(self.ui.get_current_screen(), "ACCESS MAKERSPACE", 
+                         "After entering invalid inputs, choosing 5 should go to ACCESS MAKERSPACE screen")
