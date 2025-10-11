@@ -12,3 +12,6 @@ def approve_leave(requested_days, remaining_days):
 
 def calculate_performance_bonus(base_salary, rating):
     return
+
+def calculate_final_salary(base_salary, years_of_service, performance_rating, late_days):
+    return
