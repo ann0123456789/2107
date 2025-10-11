@@ -7,7 +7,17 @@ def calculate_salary(base_salary, penalties, bonuses):
     return max(salary, 0)
 
 def calculate_loyalty_bonus(base_salary, years_of_service):
-    return
+    if years_of_service < 1:
+        rate = 0
+    elif 1 <= years_of_service < 3:
+        rate = 0.05
+    elif 3 <= years_of_service < 5:
+        rate = 0.10
+    elif 5 <= years_of_service <= 10:
+        rate = 0.15
+    else:  # >10 years
+        rate = 0.20
+    return base_salary * rate
 
 def approve_leave(requested_days, remaining_days):
     return
