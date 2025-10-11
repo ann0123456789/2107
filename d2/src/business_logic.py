@@ -1,5 +1,6 @@
 def can_employ(age):
-    return
+    """Return True if age >= 18, else False"""
+    return age >= 18
 
 def calculate_salary(base_salary, penalties, bonuses):
     return
