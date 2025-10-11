@@ -20,7 +20,10 @@ def calculate_loyalty_bonus(base_salary, years_of_service):
     return base_salary * rate
 
 def approve_leave(requested_days, remaining_days):
-    return
+    if requested_days <= remaining_days:
+        return True
+    else:
+        return False
 
 def calculate_performance_bonus(base_salary, rating):
     return
