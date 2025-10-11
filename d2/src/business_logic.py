@@ -26,7 +26,15 @@ def approve_leave(requested_days, remaining_days):
         return False
 
 def calculate_performance_bonus(base_salary, rating):
-    return
+    if rating == "Excellent":
+        rate = 0.10
+    elif rating == "Satisfactory":
+        rate = 0.05
+    elif rating == "Poor":
+        rate = -0.01
+    else:
+        raise ValueError("Invalid performance rating")
+    return base_salary * rate
 
 def calculate_final_salary(base_salary, years_of_service, performance_rating, late_days):
     return
