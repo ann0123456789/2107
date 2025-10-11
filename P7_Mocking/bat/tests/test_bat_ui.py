@@ -64,7 +64,7 @@ class TestMainMenu(unittest.TestCase):
         mock_read.side_effect = [9999999, 3]
         self.ui.run_current_screen()
         self.assertEqual(self.ui.get_current_screen(), "SEARCH FOR PATRON", 
-                         "After entering a negative number, choosing 3 should go to SEARCH FOR PATRON screen")
+                         "After entering a large number, choosing 3 should go to SEARCH FOR PATRON screen")
 
     @mock.patch('src.user_input.read_string')
     def test_string_input(self, mock_read):
