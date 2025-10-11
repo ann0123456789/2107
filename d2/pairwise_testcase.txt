@@ -1,4 +1,4 @@
-Years of Service：0，1，3，5，10
-Base Salary： 500, 1000, 2000
-Performance Rating: Excellent, Satisfactory, Poor
-Late Day: 0, 1, 7
+YearsOfService: 0,1,3,5,10
+BaseSalary: 500,1000,2000
+PerformanceRating: Excellent,Satisfactory,Poor
+LateDays: 0,1,7
