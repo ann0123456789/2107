@@ -1,6 +1,6 @@
 import json
-from employee import Employee
-from business_logic import can_employ
+from src.employee import Employee
+from src.business_logic import can_employ
 
 class DataManager:
     """Handles storage and management of employee data."""

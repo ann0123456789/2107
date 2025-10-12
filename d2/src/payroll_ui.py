@@ -6,11 +6,11 @@ Assignment code for FIT2107 Software Quality and Testing.
 Not to be shared or distributed without permission.
 '''
 
-import user_input as user_input
-import data_mgmt as data_mgmt
-import business_logic as logic
-import search as search
-from employee import Employee
+import src.user_input as user_input
+import src.data_mgmt as data_mgmt
+import src.business_logic as logic
+import src.search as search
+from src.employee import Employee
 
 
 class PayrollUI():
