@@ -1,5 +1,9 @@
 from datetime import datetime
 
+'''
+Author: Lim Sweet Ann
+'''
+
 def is_int(val):
     """Return True if value is an integer, otherwise False."""
     try:

@@ -1,9 +1,7 @@
 '''
-Author: Ann Lim
+Author: Lim Sweet Ann
 
 Employee Payroll and Performance System (EPPS)
-Assignment code for FIT2107 Software Quality and Testing.
-Not to be shared or distributed without permission.
 '''
 
 import src.user_input as user_input
