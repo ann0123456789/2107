@@ -19,13 +19,13 @@ def calculate_loyalty_bonus(base_salary, years_of_service):
         rate = 0.20
     return base_salary * rate
 
-def approve_leave(requested_days, remaining_days):
-    if requested_days <= 30:
-        if requested_days <= remaining_days:
-            return True
-        else:
-            return False
+def approve_leave(employee, requested_days):
+    """Approve or reject annual leave requests."""
+    if requested_days <= employee.remaining_leave:
+        employee.remaining_leave -= requested_days
+        return True
     return False
+
 
 def calculate_performance_bonus(base_salary, rating):
     if rating == "Excellent":
@@ -34,6 +34,8 @@ def calculate_performance_bonus(base_salary, rating):
         rate = 0.05
     elif rating == "Poor":
         rate = -0.01
+    elif rating == "No rating":
+        rate = 0.0
     else:
         raise ValueError("Invalid performance rating")
     return base_salary * rate
@@ -47,3 +49,23 @@ def calculate_final_salary(base_salary, years_of_service, performance_rating, la
     
     # Ensure salary never goes below zero
     return max(salary, 0)
+
+def record_performance(employee, rating, late_days):
+    """
+    Update the employee's performance rating and attendance record.
+    Apply penalties for lateness or absence.
+    """
+    if rating == 0:
+        rating_text = "Poor"
+    elif rating == 1:
+        rating_text = "Satisfactory"
+    elif rating == 2:
+        rating_text = "Excellent"
+    else:
+        rating_text = "No rating"
+
+    employee.performance_rating = rating_text
+    employee.late_days = late_days
+    employee.penalties = late_days * 5
+
+    print(f"✅ Recorded performance for {employee.name}: {rating_text}, Late/Absent days: {late_days}")
