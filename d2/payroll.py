@@ -1,5 +1,5 @@
-from data_mgmt import DataManager
-from payroll_ui import PayrollUI
+from src.data_mgmt import DataManager
+from src.payroll_ui import PayrollUI
 
 def main():
     data = DataManager()
