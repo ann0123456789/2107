@@ -120,7 +120,7 @@ class PayrollUI():
         hire_date = user_input.read_date("Hire date (YYYY-MM-DD): ")
 
         self._data_manager.register_employee(name, age, contact, role, base_salary, hire_date)
-        print(f"Employee '{name}' successfully registered.")
+        #print(f"Employee '{name}' successfully registered.")
 
         return self._main_menu
 
@@ -154,7 +154,7 @@ class PayrollUI():
         attendance = user_input.read_integer("Enter number of late/absent days: ")
 
         logic.record_performance(employee, performance, attendance)
-        print(f"Performance for {employee.name} recorded successfully.")
+        #print(f"Performance for {employee.name} recorded successfully.")
 
         return self._main_menu
 
