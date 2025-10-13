@@ -52,30 +52,30 @@ class TestMainMenu(unittest.TestCase):
 
     # ---------------invalid tests---------------------
 
-    @mock.patch('src.user_input.read_integer')
+    @mock.patch('src.user_input.read_integer_range', return_value=-1)
     def test_negative_number(self, mock_read):
-        mock_read.side_effect = [-1, 3]  
+        """Invalid negative number should stay on MAIN MENU."""
         self.ui.run_current_screen()
-        self.assertEqual(self.ui.get_current_screen(), "SEARCH FOR PATRON", 
-                         "After entering a negative number, choosing 3 should go to SEARCH FOR PATRON screen")
+        self.assertEqual(self.ui.get_current_screen(),
+            "MAIN MENU","After entering a negative number, should stay on MAIN MENU screen")
 
-    @mock.patch('src.user_input.read_integer')
+    @mock.patch('src.user_input.read_integer_range', return_value=9999999)
     def test_large_number(self, mock_read):
-        mock_read.side_effect = [9999999, 3]
+        """Invalid large number should stay on MAIN MENU."""
         self.ui.run_current_screen()
-        self.assertEqual(self.ui.get_current_screen(), "SEARCH FOR PATRON", 
-                         "After entering a large number, choosing 3 should go to SEARCH FOR PATRON screen")
+        self.assertEqual(self.ui.get_current_screen(),
+            "MAIN MENU","After entering a large number, should stay on MAIN MENU screen")
+
+    @mock.patch('src.user_input.read_integer_range', return_value='hello')
+    def test_string_input(self, mock_read):
+        """Invalid string should stay on MAIN MENU."""
+        self.ui.run_current_screen()
+        self.assertEqual(self.ui.get_current_screen(),
+            "MAIN MENU","After entering a string, should stay on MAIN MENU screen")
 
     @mock.patch('src.user_input.read_string')
-    def test_string_input(self, mock_read):
-        mock_read.side_effect = ['hello', '5']
-        self.ui.run_current_screen()
-        self.assertEqual(self.ui.get_current_screen(), "ACCESS MAKERSPACE", 
-                         "After entering a string, choosing 5 should go to ACCESS MAKERSPACE screen")
-
-    @mock.patch('src.user_input.read_integer')
     def test_multiple_invalid_then_valid(self, mock_read):
-        mock_read.side_effect = [-1, 0, 7, 5]  
+        mock_read.side_effect = ['-1', '0', 'hello', 5]  
         self.ui.run_current_screen()
         self.assertEqual(self.ui.get_current_screen(), "ACCESS MAKERSPACE", 
                          "After entering invalid inputs, choosing 5 should go to ACCESS MAKERSPACE screen")
