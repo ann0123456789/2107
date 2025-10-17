@@ -61,3 +61,23 @@ def test_calculate_final_salary_non_negative(base_salary, years_of_service, rati
     assert salary >= 0, f"Final salary became negative: {salary}"
 
 
+# --- Test: approve_leave() logic ---
+class DummyEmployee:
+    def __init__(self, remaining_leave):
+        self.remaining_leave = remaining_leave
+
+
+@given(
+    remaining_leave=st.integers(min_value=0, max_value=30),
+    requested_days=st.integers(min_value=0, max_value=40)
+)
+def test_approve_leave_does_not_overdraw(remaining_leave, requested_days):
+    emp = DummyEmployee(remaining_leave)
+    approved = business_logic.approve_leave(emp, requested_days)
+    assert emp.remaining_leave >= 0, "Leave balance became negative"
+    if approved:
+        assert requested_days <= remaining_leave
+    else:
+        assert emp.remaining_leave == remaining_leave
+
+
