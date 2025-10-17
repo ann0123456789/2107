@@ -129,6 +129,10 @@ class PayrollUI():
         hire_date = user_input.read_date("Hire date (YYYY-MM-DD): ")
 
         self._data_manager.register_employee(name, age, contact, role, base_salary, hire_date)
+        
+        # ✅ SAVE AFTER REGISTERING
+        self._data_manager.save_employees()
+
         return self._main_menu
 
     # ================= RECORD PERFORMANCE =================
@@ -147,6 +151,7 @@ class PayrollUI():
         attendance = user_input.read_integer("Enter number of late/absent days: ")
 
         logic.record_performance(employee, performance, attendance)
+        self._data_manager.save_employees()
         return self._main_menu
 
     # ================= CALCULATE SALARY =================
@@ -194,6 +199,8 @@ class PayrollUI():
             print(f"✅ Leave approved for {request_days} days. Remaining leave: {employee.remaining_leave} days.")
         else:
             print(f"❌ Leave request rejected. Not enough remaining leave ({employee.remaining_leave} days left).")
+        
+        self._data_manager.save_employees()
 
         return self._main_menu
 

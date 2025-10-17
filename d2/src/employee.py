@@ -17,15 +17,7 @@ class Employee:
             contact (str): Contact information (phone/email).
             role (str): Job title or role of the employee.
             base_salary (float): Employee's base salary.
-            hire_date (str): Hire date in 'YYYY-MM-DD' format.
-
-        Attributes:
-            years_of_service (int): Number of full years the employee has worked.
-            performance_rating (str): Performance rating; default "No rating".
-            late_days (int): Number of late or absent days; default 0.
-            remaining_leave (int): Remaining leave days; default 30.
-            penalties (float): Total penalties; default 0.
-            bonuses (float): Total bonuses; default 0.
+            hire_date (str | datetime): Hire date in 'YYYY-MM-DD' format or datetime object.
         """
         self.name = name
         self.age = age
@@ -33,8 +25,11 @@ class Employee:
         self.role = role
         self.base_salary = base_salary
 
-        # Parse hire date string into a datetime object
-        self.hire_date = datetime.strptime(hire_date, "%Y-%m-%d")
+        # ✅ Handle both string and datetime
+        if isinstance(hire_date, str):
+            self.hire_date = datetime.strptime(hire_date, "%Y-%m-%d")
+        else:
+            self.hire_date = hire_date
 
         # Automatically compute years of service
         self.years_of_service = self._calculate_years_of_service()

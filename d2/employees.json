@@ -1,0 +1,16 @@
+[
+    {
+        "name": "John Jade",
+        "age": 18,
+        "contact": "0123654789",
+        "role": "manager",
+        "base_salary": 5000.0,
+        "hire_date": "2025-01-24T00:00:00",
+        "years_of_service": 0,
+        "performance_rating": "Poor",
+        "late_days": 20,
+        "remaining_leave": 27,
+        "penalties": 100,
+        "bonuses": 0
+    }
+]

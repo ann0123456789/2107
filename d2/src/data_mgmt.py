@@ -1,6 +1,7 @@
 import json
 from src.employee import Employee
 from src.business_logic import can_employ
+from datetime import datetime
 
 """
 Author: Lim Sweet Ann
@@ -9,7 +10,7 @@ Author: Lim Sweet Ann
 class DataManager:
     """Handles storage, retrieval, and registration of employee data."""
 
-    def __init__(self, filepath="employees.json"):
+    def __init__(self, filepath="d2\employees.json"):
         """
         Initialize a DataManager instance and load existing employee data.
 
@@ -37,7 +38,25 @@ class DataManager:
                 data = json.load(f)
                 if isinstance(data, list):
                     for emp in data:
-                        self._employees.append(Employee(**emp))
+                        # convert string date back to datetime if needed
+                        if "hire_date" in emp and isinstance(emp["hire_date"], str):
+                            try:
+                                emp["hire_date"] = datetime.fromisoformat(emp["hire_date"])
+                            except ValueError:
+                                pass
+
+                        # ✅ keep only the fields the constructor needs
+                        allowed_keys = ["name", "age", "contact", "role", "base_salary", "hire_date"]
+                        filtered = {k: emp[k] for k in allowed_keys if k in emp}
+
+                        employee = Employee(**filtered)
+
+                        # ✅ restore any extra attributes manually
+                        for key, value in emp.items():
+                            if key not in allowed_keys:
+                                setattr(employee, key, value)
+
+                        self._employees.append(employee)
                 else:
                     self._employees = []
         except (FileNotFoundError, json.JSONDecodeError):
@@ -46,15 +65,20 @@ class DataManager:
     def save_employees(self):
         """
         Save all employee data to the JSON file.
-
-        Serializes each employee object’s attributes into a dictionary
-        and writes the list to `self.filepath` in JSON format.
-
-        Returns:
-            None
+        Converts datetime objects to strings for JSON compatibility.
         """
+        serializable_data = []
+        for e in self._employees:
+            emp_dict = e.__dict__.copy()
+            # Convert datetime to string if needed
+            for key, value in emp_dict.items():
+                if hasattr(value, "isoformat"):  # checks if it's a datetime/date
+                    emp_dict[key] = value.isoformat()
+            serializable_data.append(emp_dict)
+
         with open(self.filepath, "w") as f:
-            json.dump([e.__dict__ for e in self._employees], f, indent=4)
+            json.dump(serializable_data, f, indent=4)
+
 
     def save_payroll(self):
         """
@@ -105,11 +129,12 @@ class DataManager:
             print("❌ Employee must be at least 18 years old.")
             return None
         if self.employee_exists(name):
-            print("⚠️ Employee with this name already exists.")
+            print("⚠️  Employee with this name already exists.")
             return None
 
         new_emp = Employee(name, age, contact, role, base_salary, hire_year)
         self._employees.append(new_emp)
+        self.save_employees()
         print(f"✅ Employee {name} successfully registered.")
         return new_emp
 
@@ -137,3 +162,16 @@ class DataManager:
             list[Employee]: A list of all `Employee` objects currently stored.
         """
         return self._employees
+    
+    def update_employee(self, updated_emp):
+        """
+        Update an existing employee and save changes to JSON.
+        """
+        for i, emp in enumerate(self._employees):
+            if emp.name.lower() == updated_emp.name.lower():
+                self._employees[i] = updated_emp
+                self.save_employees()
+                print(f"💾 Employee {emp.name}'s data updated successfully.")
+                return True
+        print("⚠️ Employee not found. Update failed.")
+        return False
