@@ -26,3 +26,26 @@ def test_calculate_loyalty_bonus_tiers(base_salary, years_of_service):
     assert any(abs(rate - r) < 1e-6 for r in valid_rates), f"Unexpected rate {rate}"
 
 
+# --- Test: calculate_performance_bonus() handles valid and invalid ratings ---
+@given(
+    base_salary=st.floats(min_value=1000, max_value=20000),
+    rating=st.sampled_from(["Excellent", "Satisfactory", "Poor", "No rating"])
+)
+def test_calculate_performance_bonus_valid(base_salary, rating):
+    bonus = business_logic.calculate_performance_bonus(base_salary, rating)
+    # Check the expected sign
+    if rating == "Poor":
+        assert bonus <= 0
+    else:
+        assert bonus >= 0
+
+
+@given(
+    base_salary=st.floats(min_value=1000, max_value=20000),
+    rating=st.text().filter(lambda r: r not in ["Excellent", "Satisfactory", "Poor", "No rating"])
+)
+def test_calculate_performance_bonus_invalid_raises(base_salary, rating):
+    with pytest.raises(ValueError):
+        business_logic.calculate_performance_bonus(base_salary, rating)
+
+
