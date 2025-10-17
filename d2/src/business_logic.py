@@ -15,22 +15,6 @@ def can_employ(age):
     return age >= 18
 
 
-def calculate_salary(base_salary, penalties, bonuses):
-    """
-    Calculate the final salary after applying penalties and bonuses.
-
-    Args:
-        base_salary (float): The employee's base salary.
-        penalties (float): Total deductions due to penalties.
-        bonuses (float): Total additional bonuses.
-
-    Returns:
-        float: Final calculated salary, ensuring it is not negative.
-    """
-    salary = base_salary + bonuses - penalties
-    return max(salary, 0)
-
-
 def calculate_loyalty_bonus(base_salary, years_of_service):
     """
     Calculate loyalty bonus based on years of service.

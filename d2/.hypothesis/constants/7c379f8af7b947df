@@ -1,0 +1,4 @@
+# file: C:\Users\ann\Desktop\Y2S1\FIT2107\FIT2107 Git\slim0196\d2\src\payroll_ui.py
+# hypothesis_version: 6.142.1
+
+[100, 'Base salary: ', 'CALCULATE SALARY', 'Contact info: ', 'Employee age: ', 'Employee name: ', 'Employer', 'Enter name: ', 'Enter role: ', 'Enter your choice: ', 'Goodbye!', 'MAIN MENU', 'MANAGE ANNUAL LEAVE', 'NO EMPLOYEE FOUND.', 'NO EMPLOYEES FOUND.', 'QUIT', 'RECORD PERFORMANCE', 'REGISTER EMPLOYEE', 'Role/Position: ', 'SEARCH EMPLOYEE', 'Saving data...']
