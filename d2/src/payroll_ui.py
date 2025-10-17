@@ -1,7 +1,7 @@
 '''
 Author: Lim Sweet Ann
 
-Employee Payroll and Performance System (EPPS)
+Employee Payroll and Performance System (EPPS) with Role-Based Access Control
 '''
 
 import src.user_input as user_input
@@ -13,26 +13,24 @@ from src.employee import Employee
 
 class PayrollUI():
     '''
-    This class manages the UI screens of EPPS and transitions between them.
+    Manages EPPS UI screens and role-based access.
     '''
 
-    def __init__(self, data_manager):
+    def __init__(self, data_manager, role):
         '''
-        Create a new instance of the UI. The initial screen will be
-        set to the main menu screen.
+        Create a new instance of the UI with access control.
 
-            Args:
-                data_manager (DataManager): a data manager with employee and payroll data loaded.
+        Args:
+            data_manager (DataManager): Data manager with employee and payroll data loaded.
+            role (str): Either "Employer" or "Employee".
         '''
         self._current_screen = self._main_menu
         self._data_manager = data_manager
+        self._role = role  # ✅ Added role tracking
 
     def get_current_screen(self):
         '''
-        Retrieve the current menu screen.
-
-            Returns:
-                A string representation of the current menu screen.
+        Retrieve the current menu screen name.
         '''
         match self._current_screen:
             case self._main_menu:
@@ -52,7 +50,7 @@ class PayrollUI():
 
     def run_current_screen(self):
         '''
-        Run the current menu screen. If necessary, transition to a new menu screen.
+        Run the current menu screen. If necessary, transition to a new one.
         '''
         self._current_screen = self._current_screen()
 
@@ -60,14 +58,17 @@ class PayrollUI():
 
     def _main_menu(self):
         '''
-        The main menu screen of EPPS.
-        Presents 6 options and transitions accordingly.
+        Main menu (different for Employer vs Employee).
         '''
-        print("""
-            --------------------------------------------
-            | EPPS: Employee Payroll and Performance System |
-            --------------------------------------------
+        print("\n--------------------------------------------")
+        print("| EPPS: Employee Payroll & Performance System |")
+        print("--------------------------------------------")
+        print(f"Logged in as: {self._role}")
+        print("--------------------------------------------")
 
+        # ✅ Employer menu (full access)
+        if self._role == "Employer":
+            print("""
             1. Register Employee
             2. Record Performance
             3. Calculate Salary
@@ -75,37 +76,45 @@ class PayrollUI():
             5. Search Employee
             6. Quit
             """)
+            choice = user_input.read_integer_range("Enter your choice: ", 1, 6)
 
-        choice = user_input.read_integer_range('Enter your choice: ', 1, 6)
+            match choice:
+                case 1:
+                    return self._register_employee
+                case 2:
+                    return self._record_performance
+                case 3:
+                    return self._calculate_salary
+                case 4:
+                    return self._manage_annual_leave
+                case 5:
+                    return self._search_employee
+                case 6:
+                    return self._quit
 
-        match choice:
-            case 1:
-                return self._register_employee
-            case 2:
-                return self._record_performance
-            case 3:
-                return self._calculate_salary
-            case 4:
-                return self._manage_annual_leave
-            case 5:
-                return self._search_employee
-            case 6:
-                return self._quit
-            case _:
-                return self._main_menu
+        # ✅ Employee menu (limited access)
+        else:
+            print("""
+            1. Calculate Salary
+            2. Manage Annual Leave
+            3. Quit
+            """)
+            choice = user_input.read_integer_range("Enter your choice: ", 1, 3)
+
+            match choice:
+                case 1:
+                    return self._calculate_salary
+                case 2:
+                    return self._manage_annual_leave
+                case 3:
+                    return self._quit
+
+        return self._main_menu
 
     # ================= REGISTER EMPLOYEE =================
 
     def _register_employee(self):
-        '''
-        Register a new employee with name, age, contact, role, base salary, and hire date.
-        Validates minimum working age (18+).
-        '''
-        print("""
-            ----------------------------
-            | EPPS: Register Employee |
-            ----------------------------
-            """)
+        print("\n--- Register Employee ---\n")
 
         name = user_input.read_string("Employee name: ")
         age = user_input.read_integer_range("Employee age: ", 0, 100)
@@ -120,57 +129,30 @@ class PayrollUI():
         hire_date = user_input.read_date("Hire date (YYYY-MM-DD): ")
 
         self._data_manager.register_employee(name, age, contact, role, base_salary, hire_date)
-        #print(f"Employee '{name}' successfully registered.")
-
         return self._main_menu
 
     # ================= RECORD PERFORMANCE =================
 
     def _record_performance(self):
-        '''
-        Record task performance and attendance for an employee.
-        '''
-        print("""
-            ----------------------------
-            | EPPS: Record Performance |
-            ----------------------------
-            """)
-
+        print("\n--- Record Performance ---\n")
         name = user_input.read_string("Employee name: ")
         employee = search.find_employee_by_name(name, self._data_manager._employees)
 
-        # If the search returns a list (e.g., [Employee]), extract the first result
-        if isinstance(employee, list):
-            if len(employee) == 0:
-                print("!!! NO SUCH EMPLOYEE. CANCELLING.")
-                return self._main_menu
-            employee = employee[0]  # ✅ Extract first match
-
-        elif employee is None:
+        if employee is None:
             print("!!! NO SUCH EMPLOYEE. CANCELLING.")
             return self._main_menu
 
-        performance = user_input.read_integer_range("Enter performance rating (Poor (0) / Satisfactory (1) / Excellent (2)): ", 0, 2)
+        performance = user_input.read_integer_range(
+            "Enter performance rating (Poor (0) / Satisfactory (1) / Excellent (2)): ", 0, 2)
         attendance = user_input.read_integer("Enter number of late/absent days: ")
 
         logic.record_performance(employee, performance, attendance)
-        #print(f"Performance for {employee.name} recorded successfully.")
-
         return self._main_menu
-
 
     # ================= CALCULATE SALARY =================
 
     def _calculate_salary(self):
-        '''
-        Calculate and display an employee's final salary for the month.
-        '''
-        print("""
-            ----------------------------
-            | EPPS: Calculate Salary |
-            ----------------------------
-            """)
-
+        print("\n--- Calculate Salary ---\n")
         name = user_input.read_string("Employee name: ")
         employee = search.find_employee_by_name(name, self._data_manager._employees)
 
@@ -185,22 +167,19 @@ class PayrollUI():
             employee.late_days
         )
 
-        print(f"Base salary: ${employee.base_salary:.2f} \nYear of service: {employee.years_of_service} years \nPerformance rating: {employee.performance_rating} \nLate days: {employee.late_days} days \nFinal salary for {employee.name}: ${salary:.2f}")
+        print(f"\nEmployee: {employee.name}")
+        print(f"Base Salary: ${employee.base_salary:.2f}")
+        print(f"Years of Service: {employee.years_of_service}")
+        print(f"Performance Rating: {employee.performance_rating}")
+        print(f"Late Days: {employee.late_days}")
+        print(f"➡ Final Salary: ${salary:.2f}\n")
 
         return self._main_menu
 
     # ================= MANAGE ANNUAL LEAVE =================
 
     def _manage_annual_leave(self):
-        '''
-        Manage employee annual leave requests.
-        '''
-        print("""
-            ----------------------------
-            | EPPS: Manage Annual Leave |
-            ----------------------------
-            """)
-
+        print("\n--- Manage Annual Leave ---\n")
         name = user_input.read_string("Employee name: ")
         employee = search.find_employee_by_name(name, self._data_manager._employees)
 
@@ -212,25 +191,21 @@ class PayrollUI():
         approved = logic.approve_leave(employee, request_days)
 
         if approved:
-            print(f"Leave approved for {request_days} days. Remaining leave: {employee.remaining_leave} days.")
+            print(f"✅ Leave approved for {request_days} days. Remaining leave: {employee.remaining_leave} days.")
         else:
-            print(f"Leave request rejected. Not enough remaining leave ({employee.remaining_leave} days left).")
+            print(f"❌ Leave request rejected. Not enough remaining leave ({employee.remaining_leave} days left).")
 
         return self._main_menu
 
     # ================= SEARCH EMPLOYEE =================
 
     def _search_employee(self):
+        print("\n--- Search Employee ---\n")
         print("""
-            ----------------------------
-            | EPPS: Search Employee |
-            ----------------------------
-
-            1. Search by name
-            2. Search by role
-            3. Back
-            """)
-
+        1. Search by name
+        2. Search by role
+        3. Back
+        """)
         choice = user_input.read_integer_range("Enter your choice: ", 1, 3)
 
         match choice:
@@ -240,7 +215,6 @@ class PayrollUI():
                 if emp is None:
                     print("NO EMPLOYEE FOUND.")
                 else:
-                    print("EMPLOYEE FOUND:")
                     print(emp)
             case 2:
                 role = user_input.read_string("Enter role: ")
@@ -248,7 +222,6 @@ class PayrollUI():
                 if not employees_found:
                     print("NO EMPLOYEES FOUND.")
                 else:
-                    print("EMPLOYEE(S) FOUND:")
                     for emp in employees_found:
                         print(emp)
             case 3:
@@ -256,17 +229,11 @@ class PayrollUI():
 
         return self._search_employee
 
-
     # ================= QUIT =================
 
     def _quit(self):
-        '''
-        The quit menu screen of EPPS.
-        Saves employee and payroll data to files.
-        '''
         print("Saving data...")
         self._data_manager.save_employees()
         self._data_manager.save_payroll()
         print("Goodbye!")
-
         return self._quit
