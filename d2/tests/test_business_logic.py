@@ -81,3 +81,22 @@ def test_approve_leave_does_not_overdraw(remaining_leave, requested_days):
         assert emp.remaining_leave == remaining_leave
 
 
+# --- Test: record_performance() penalty consistency ---
+@given(
+    rating=st.integers(min_value=-2, max_value=5),
+    late_days=st.integers(min_value=0, max_value=100)
+)
+def test_record_performance_penalty_and_text(rating, late_days):
+    class Dummy:
+        def __init__(self):
+            self.name = "John"
+            self.performance_rating = None
+            self.late_days = 0
+            self.penalties = 0
+
+    emp = Dummy()
+    business_logic.record_performance(emp, rating, late_days)
+
+    assert emp.penalties == late_days * 5
+    assert emp.late_days == late_days
+    assert emp.performance_rating in ["Poor", "Satisfactory", "Excellent", "No rating"]
