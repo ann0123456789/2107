@@ -49,3 +49,15 @@ def test_calculate_performance_bonus_invalid_raises(base_salary, rating):
         business_logic.calculate_performance_bonus(base_salary, rating)
 
 
+# --- Test: calculate_final_salary() is always non-negative ---
+@given(
+    base_salary=st.floats(min_value=1000, max_value=50000),
+    years_of_service=st.integers(min_value=0, max_value=40),
+    rating=st.sampled_from(["Excellent", "Satisfactory", "Poor", "No rating"]),
+    late_days=st.integers(min_value=0, max_value=365)
+)
+def test_calculate_final_salary_non_negative(base_salary, years_of_service, rating, late_days):
+    salary = business_logic.calculate_final_salary(base_salary, years_of_service, rating, late_days)
+    assert salary >= 0, f"Final salary became negative: {salary}"
+
+
