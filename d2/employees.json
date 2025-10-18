@@ -7,10 +7,24 @@
         "base_salary": 5000.0,
         "hire_date": "2025-01-24T00:00:00",
         "years_of_service": 0,
-        "performance_rating": "Poor",
-        "late_days": 20,
+        "performance_rating": "Excellent",
+        "late_days": 0,
         "remaining_leave": 27,
-        "penalties": 100,
+        "penalties": 0,
+        "bonuses": 0
+    },
+    {
+        "name": "Jenni",
+        "age": 25,
+        "contact": "0147852369",
+        "role": "intern",
+        "base_salary": 1000.0,
+        "hire_date": "2025-10-11T00:00:00",
+        "years_of_service": 0,
+        "performance_rating": "Satisfactory",
+        "late_days": 0,
+        "remaining_leave": 10,
+        "penalties": 0,
         "bonuses": 0
     }
 ]
