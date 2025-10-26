@@ -1,7 +1,11 @@
 from datetime import datetime
 
 '''
-Author: Lim Sweet Ann
+Author: Charlotte Pierce, Lim Sweet Ann
+
+Lim Sweet Ann extended some code from Dr Charlotte and added 
+additional validation for date time.
+
 '''
 
 def is_int(val):

@@ -1,5 +1,5 @@
 import timeit
-from src.data_mgmt import DataManager
+from d2.src.data_manager import DataManager
 from src.business_logic import calculate_final_salary, record_performance
 
 data_manager = DataManager(filepath="employees_1000.json")

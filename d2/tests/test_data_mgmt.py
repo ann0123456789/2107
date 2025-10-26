@@ -2,7 +2,7 @@ import unittest
 import json
 import os
 from unittest.mock import patch
-from src.data_mgmt import DataManager  
+from d2.src.data_manager import DataManager  
 
 
 class DummyEmployee:

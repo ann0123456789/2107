@@ -4,10 +4,10 @@ Author: Lim Sweet Ann
 Employee Payroll and Performance System (EPPS)
 '''
 
-import src.user_input as user_input
-import src.data_mgmt as data_mgmt
+import d2.src.validate_user_input as validate_user_input
+import d2.src.data_manager as data_manager
 import src.business_logic as logic
-import src.search as search
+import d2.src.search_functions as search_functions
 from src.employee import Employee
 
 
@@ -76,7 +76,7 @@ class PayrollUI():
             6. Quit
             """)
 
-        choice = user_input.read_integer_range('Enter your choice: ', 1, 6)
+        choice = validate_user_input.read_integer_range('Enter your choice: ', 1, 6)
 
         match choice:
             case 1:
@@ -107,17 +107,17 @@ class PayrollUI():
             ----------------------------
             """)
 
-        name = user_input.read_string("Employee name: ")
-        age = user_input.read_integer_range("Employee age: ", 0, 100)
+        name = validate_user_input.read_string("Employee name: ")
+        age = validate_user_input.read_integer_range("Employee age: ", 0, 100)
 
         if age < 18:
             print("!!! INVALID AGE: Employees must be at least 18 years old.")
             return self._main_menu
 
-        contact = user_input.read_contact_num("Contact info: ")
-        role = user_input.read_string("Role/Position: ")
-        base_salary = user_input.read_float("Base salary: ")
-        hire_date = user_input.read_date("Hire date (YYYY-MM-DD): ")
+        contact = validate_user_input.read_contact_num("Contact info: ")
+        role = validate_user_input.read_string("Role/Position: ")
+        base_salary = validate_user_input.read_float("Base salary: ")
+        hire_date = validate_user_input.read_date("Hire date (YYYY-MM-DD): ")
 
         self._data_manager.register_employee(name, age, contact, role, base_salary, hire_date)
         self._data_manager.save_employees()
@@ -137,8 +137,8 @@ class PayrollUI():
             ----------------------------
             """)
 
-        name = user_input.read_string("Employee name: ")
-        employee = search.find_employee_by_name(name, self._data_manager._employees)
+        name = validate_user_input.read_string("Employee name: ")
+        employee = search_functions.find_employee_by_name(name, self._data_manager._employees)
 
         # If the search returns a list (e.g., [Employee]), extract the first result
         if isinstance(employee, list):
@@ -151,8 +151,8 @@ class PayrollUI():
             print("!!! NO SUCH EMPLOYEE. CANCELLING.")
             return self._main_menu
 
-        performance = user_input.read_integer_range("Enter performance rating (Poor (0) / Satisfactory (1) / Excellent (2)): ", 0, 2)
-        attendance = user_input.read_integer("Enter number of late/absent days: ")
+        performance = validate_user_input.read_integer_range("Enter performance rating (Poor (0) / Satisfactory (1) / Excellent (2)): ", 0, 2)
+        attendance = validate_user_input.read_integer("Enter number of late/absent days: ")
 
         logic.record_performance(employee, performance, attendance)
         self._data_manager.save_employees()
@@ -173,8 +173,8 @@ class PayrollUI():
             ----------------------------
             """)
 
-        name = user_input.read_string("Employee name: ")
-        employee = search.find_employee_by_name(name, self._data_manager._employees)
+        name = validate_user_input.read_string("Employee name: ")
+        employee = search_functions.find_employee_by_name(name, self._data_manager._employees)
 
         if employee is None:
             print("!!! NO SUCH EMPLOYEE. CANCELLING.")
@@ -203,14 +203,14 @@ class PayrollUI():
             ----------------------------
             """)
 
-        name = user_input.read_string("Employee name: ")
-        employee = search.find_employee_by_name(name, self._data_manager._employees)
+        name = validate_user_input.read_string("Employee name: ")
+        employee = search_functions.find_employee_by_name(name, self._data_manager._employees)
 
         if employee is None:
             print("!!! NO SUCH EMPLOYEE. CANCELLING.")
             return self._main_menu
 
-        request_days = user_input.read_integer("Number of leave days requested: ")
+        request_days = validate_user_input.read_integer("Number of leave days requested: ")
         approved = logic.approve_leave(employee, request_days)
 
         if approved:
@@ -234,20 +234,20 @@ class PayrollUI():
             3. Back
             """)
 
-        choice = user_input.read_integer_range("Enter your choice: ", 1, 3)
+        choice = validate_user_input.read_integer_range("Enter your choice: ", 1, 3)
 
         match choice:
             case 1:
-                name = user_input.read_string("Enter name: ")
-                emp = search.find_employee_by_name(name, self._data_manager._employees)
+                name = validate_user_input.read_string("Enter name: ")
+                emp = search_functions.find_employee_by_name(name, self._data_manager._employees)
                 if emp is None:
                     print("NO EMPLOYEE FOUND.")
                 else:
                     print("EMPLOYEE FOUND:")
                     print(emp)
             case 2:
-                role = user_input.read_string("Enter role: ")
-                employees_found = search.find_employee_by_role(role, self._data_manager._employees)
+                role = validate_user_input.read_string("Enter role: ")
+                employees_found = search_functions.find_employee_by_role(role, self._data_manager._employees)
                 if not employees_found:
                     print("NO EMPLOYEES FOUND.")
                 else:
