@@ -4,10 +4,10 @@ Author: Lim Sweet Ann
 Employee Payroll and Performance System (EPPS)
 '''
 
-import d2.src.validate_user_input as validate_user_input
-import d2.src.data_manager as data_manager
+import src.validate_user_input as validate_user_input
+import src.data_manager as data_manager
 import src.business_logic as logic
-import d2.src.search_functions as search_functions
+import src.search_functions as search_functions
 from src.employee import Employee
 
 
